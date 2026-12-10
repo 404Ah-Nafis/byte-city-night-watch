@@ -10,7 +10,7 @@ from dataclasses import asdict, dataclass
 from datetime import datetime
 
 from starlette.applications import Starlette
-from starlette.responses import JSONResponse
+from starlette.responses import HTMLResponse, JSONResponse
 from starlette.routing import Route
 
 from app import Night, error, invalid_constant
@@ -230,7 +230,24 @@ def create_shared_app(journal=None):
         status, body = await coord.submit(raw['session_id'],claim)
         return JSONResponse(body,status_code=status)
 
-    return Starlette(routes=[Route('/health',health),Route('/decide',decide,methods=['POST'])])
+    async def home(request):
+        return HTMLResponse(
+            '<!doctype html><html lang="en"><meta charset="utf-8">'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">'
+            '<title>Night Watch API</title><main><h1>Night Watch API</h1>'
+            '<p>Byte City banking transaction decisions.</p>'
+            '<p><a href="/health">Check API health</a></p>'
+            '<p>Submit a Night Watch event as JSON to <code>POST /decide</code>.</p>'
+            '</main></html>'
+        )
+
+    return Starlette(routes=[
+        Route('/', home),
+        Route('/health', health),
+        Route('/decide', decide, methods=['POST']),
+        Route('/api/index', health),
+        Route('/api/index', decide, methods=['POST']),
+    ])
 
 
 app = create_shared_app()
