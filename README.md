@@ -4,16 +4,16 @@ A stateful decision API for the RUET CSE Fest 2K27 preliminary. The default conf
 
 **[Open the live transfer desk](https://byte-city-night-watch-plum.vercel.app/) · [Check API health](https://byte-city-night-watch-plum.vercel.app/health)**
 
-## Try a transfer
+## Test a payment sequence
 
-Choose an amount and select **Run demo transfer**. Each scenario starts with a fictional ৳100 balance. Open **View API response** on the receipt to inspect the decision, reason codes and balance returned by the deployed service.
+Set the opening balance and enter up to ten transfer amounts. Select **Run scenario** to send each event to the deployed API in order. With the default ৳100 balance, the desk shows how the first decision affects the next one.
 
-| Transfer | Decision | Reason | Closing balance |
+| Sequence | Transfer | Decision | Balance after |
 | --- | --- | --- | --- |
-| ৳60 | APPROVE | NONE | ৳40 |
-| ৳150 | DECLINE | INSUFFICIENT_FUNDS | ৳100 |
+| 1 | ৳60 | APPROVE | ৳40 |
+| 2 | ৳50 | DECLINE · INSUFFICIENT_FUNDS | ৳40 |
 
-Each scenario reuses its own session and event sequence, so replaying the demo returns the original receipt.
+Open **Inspect requests and responses** to see the JSON exchanged with the API. **Download JSON receipt** saves the inputs, HTTP statuses and responses. The desk uses fictional accounts. Running identical inputs replays the same session.
 
 ## API
 
