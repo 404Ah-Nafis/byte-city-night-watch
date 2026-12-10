@@ -1,4 +1,4 @@
-"""Single-instance event journal. A decision is acknowledged after its commit."""
+"""Commit SQLite decisions before acknowledgment and replay them in sequence on startup."""
 
 import json
 import sqlite3
