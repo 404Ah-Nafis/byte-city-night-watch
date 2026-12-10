@@ -1,3 +1,5 @@
+"""Event-time history, built-in facts and the official feature catalog."""
+
 from collections import defaultdict
 from datetime import date
 
