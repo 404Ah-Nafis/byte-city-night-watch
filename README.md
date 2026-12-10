@@ -4,18 +4,17 @@ A stateful decision API for the RUET CSE Fest 2K27 preliminary. The default conf
 
 **[Open the live transfer desk](https://byte-city-night-watch-plum.vercel.app/) · [Check API health](https://byte-city-night-watch-plum.vercel.app/health)**
 
-## Test a payment sequence
+## Investigate a payment case
 
-Compare a ৳5,000 transfer to a new payee from a fictional account holding ৳8,000. Set **Account activity before payment**, then select **Run scenario**. The same English rule is compiled in both scenarios. A reported SIM replacement is an input event supplied by the simulator.
+Open the live operations desk and select a case. All accounts and events are fictional. The desk sends the events to the deployed API and displays the returned decisions and matched rules.
 
-| Account history | Decision | Closing balance |
+| Case | What to try | What to inspect |
 | --- | --- | --- |
-| SIM replaced ten minutes before payment | DECLINE · ACCOUNT_TAKEOVER, freeze outgoing payments | ৳8,000 |
-| No reported SIM replacement | APPROVE | ৳3,000 |
+| Analyst review | Start with ৳8,000 and enter ৳5,000 followed by ৳1,000 | The first transfer is held for review. The second is approved, leaving ৳2,000 available. |
+| Account takeover | Report a SIM replacement ten minutes before the first payment to a new payee | The API declines the transfer and freezes the source account. |
+| Routine payments | Run the same amounts without a SIM replacement | Inspect approved transfers and declines for insufficient funds. |
 
-Change the opening balance and enter up to ten payments to test later decisions. For example, a second payment following a freeze returns `ACCOUNT_FROZEN`.
-
-Open **Inspect requests and responses** to see the JSON exchanged with the API. **Download JSON receipt** saves the inputs, HTTP statuses and responses. The desk uses fictional accounts. Running identical inputs replays the same session.
+In analyst review, **Mark fraud & refund** sends an analyst verdict to the API and restores the held amount to the displayed available balance. **Confirm legitimate** settles the reservation. Review runs use separate sessions so different verdicts can be tested independently. The audit trail includes the ordered events, HTTP responses and reviewer verdicts. Download the JSON case file for replay or inspection.
 
 ## API
 
