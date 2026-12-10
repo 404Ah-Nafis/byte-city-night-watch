@@ -13,6 +13,7 @@ from starlette.applications import Starlette
 from starlette.responses import HTMLResponse, JSONResponse
 from starlette.routing import Route
 
+from demo_page import HOME_HTML
 from app import Night, error, invalid_constant
 from validation import Reject, validate
 
@@ -231,37 +232,7 @@ def create_shared_app(journal=None):
         return JSONResponse(body,status_code=status)
 
     async def home(request):
-        return HTMLResponse(r"""<!doctype html><html lang="en"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1"><title>Night Watch API</title>
-<style>body{max-width:46rem;margin:8vh auto;padding:1.25rem;font:1.1rem/1.55 system-ui;color:#152b3a}button{padding:.7rem 1rem;font:inherit;background:#135a50;color:white;border:0;border-radius:.4rem;cursor:pointer}pre{white-space:pre-wrap}a{color:#135a50}</style>
-<main><h1>Night Watch API</h1><p>Try a fictional transfer of 150 taka from a demo account with a balance of 100 taka.</p>
-<button id="run">Run demo transfer</button><pre id="result" aria-live="polite"></pre><p><a href="/health">Check API health</a> · <code>POST /decide</code></p></main>
-<script>
-const ts = '2026-01-01T00:00:00+06:00';
-const demo = {session_id:'public-demo-synthetic-01',ts,received_at:ts};
-const customer = {id:'demo-user',segment:'GENERAL',age_band:'26-35',account_age_days:1,last_active_days:0,avg_monthly_out:0,home_geo:'Demo'};
-const events = [
-  {...demo,seq:1,type:'SESSION_START',config:{night_start:ts,night_end:'2026-01-01T03:00:00+06:00',gap_timeout_ms:1000,hold_capacity_per_hour:1,accounts:[{account_id:'demo-wallet',customer_id:customer.id,balance:100}],rules:{version:'demo',default:{decision:'APPROVE',reason:'NONE'},rules:[]}}},
-  {...demo,seq:2,type:'TRANSFER',account_id:'demo-wallet',customer,amount:150,rail:'NPSB',device_id:'demo-device',geo:'Demo',counterparty:{account_id:'demo-payee',bank:'Demo',name:'Example',first_seen:null}}
-];
-const run = document.querySelector('#run');
-const result = document.querySelector('#result');
-run.onclick = async () => {
-  run.disabled = true;
-  result.textContent = 'Running demo transfer…\n';
-  try {
-    for (const event of events) {
-      const response = await fetch('/decide', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(event)});
-      const answer = await response.json();
-      if (!response.ok) throw new Error(event.type + ' — HTTP ' + response.status + ' ' + (answer.error || ''));
-      result.textContent += event.seq + '  ' + event.type + ' → ' + answer.decision + '\n';
-      if (answer.explanation) result.textContent += answer.explanation + '\n';
-    }
-  } catch (error) {
-    result.textContent += error.message;
-  } finally {run.disabled = false;}
-};
-</script></html>""")
+        return HTMLResponse(HOME_HTML)
 
     return Starlette(routes=[
         Route('/', home),
