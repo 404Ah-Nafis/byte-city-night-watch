@@ -315,7 +315,16 @@ def create_app():
     )
 
 
-app = create_app()
+if os.getenv('VERCEL') == '1' or os.getenv('BLOB_READ_WRITE_TOKEN') or os.getenv('BLOB_STORE_ID'):
+    from starlette.routing import Mount
+
+    async def vercel_app(scope, receive, send):
+        from shared_ledger import app as shared_app
+        await shared_app(scope, receive, send)
+
+    app = Starlette(routes=[Mount('/', app=vercel_app)])
+else:
+    app = create_app()
 
 if __name__ == '__main__':
     import uvicorn
