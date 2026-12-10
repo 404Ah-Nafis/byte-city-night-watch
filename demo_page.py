@@ -4,7 +4,7 @@ HOME_HTML = r"""<!doctype html>
 <style>
 :root{color-scheme:dark;--ink:#edf5ec;--muted:#aabbb3;--line:#354740;--lime:#c4f78c}
 *{box-sizing:border-box}body{margin:0;background:#101916;color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}main,header,footer{max-width:1020px;margin:auto;padding:0 22px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:16px}header{padding-block:22px;border-bottom:1px solid var(--line)}header b{letter-spacing:-.04em;font-size:21px}header b::before{content:"◐";color:var(--lime);margin-right:8px}a{color:var(--lime);text-underline-offset:4px}header a,footer{font-size:14px}.intro{padding:clamp(32px,6vw,72px) 0 26px}h1,h2,p{margin:0}h1{font-size:clamp(42px,7vw,80px);letter-spacing:-.065em;line-height:1.06}.intro p{margin-top:14px;color:var(--muted);max-width:56ch}.desk{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:stretch}.panel{background:#19251f;border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,34px);min-width:0}h2{font-size:22px;letter-spacing:-.04em}.balance{margin:18px 0 24px;color:var(--muted)}.balance strong{display:block;color:var(--ink);font-size:48px;line-height:1.2;letter-spacing:-.055em;font-variant-numeric:tabular-nums}label,.meta{color:var(--muted);font-size:14px}select,button{width:100%;border-radius:9px;padding:13px;font:inherit}select{margin:6px 0 12px;background:#101916;color:var(--ink);border:1px solid #65776b}button{background:var(--lime);color:#142215;font-weight:700;border:0;cursor:pointer}button:hover{background:#dafab7}button:disabled{opacity:.65;cursor:wait}:focus-visible{outline:3px solid #8cc8ff;outline-offset:3px}.receipt{background:#edf1df;color:#1a2820}.receipt .meta{color:#495b4a}.receipt h2{padding-bottom:16px;border-bottom:1px dashed #98a891}#decision{font-size:clamp(28px,5vw,44px);letter-spacing:-.055em;line-height:1.1;margin:24px 0 12px}#explain{margin-bottom:18px}details{border-top:1px dashed #98a891;padding-top:12px}summary{cursor:pointer}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.6 ui-monospace,monospace}footer{margin-top:32px;padding-block:20px;border-top:1px solid var(--line);color:var(--muted)}@media(max-width:650px){.desk{grid-template-columns:1fr}.intro{padding-top:32px}footer{align-items:flex-start;flex-wrap:wrap}}
-input,textarea{display:block;width:100%;margin:6px 0 16px;background:#101916;color:var(--ink);border:1px solid #728177;border-radius:9px;padding:12px;font:inherit;box-sizing:border-box}textarea{resize:vertical}form{margin-top:18px}.hint{margin:-10px 0 18px;color:var(--muted);font-size:13px}#rows{list-style:none;margin:0;padding:0}#rows li{border-top:1px solid #bdc7b9;padding:10px 0}#rows small{display:block}#export{color:#193e29;display:inline-block;margin:12px 0;font-weight:650}#export[hidden]{display:none}#explain{overflow-wrap:anywhere}footer{justify-content:flex-end}#decision{font-size:clamp(25px,4vw,38px)}.receipt pre{max-height:320px;overflow:auto}header,main,footer{max-width:1180px}body{background:#101b1d;color:#edf4ec}.intro{padding:38px clamp(20px,4vw,46px);margin:24px 0 18px;background:linear-gradient(110deg,#23473f,#182f31);border:1px solid #48635c;border-radius:20px}.intro h1{font-size:clamp(38px,6vw,68px)}.panel{background:#1b2c2d}.receipt{background:#edf1df;color:#18291f}.desk{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:14px 18px;background:#213436;border-radius:12px;border:1px solid #425351}.stat span{display:block;color:#bacdc3;font-size:13px}.stat strong{font:600 clamp(20px,4vw,32px)/1.4 system-ui}.audit{margin-top:18px}.audit summary{color:#d1e6ce}.log{padding-left:20px}.log li{padding:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.actions button{width:auto;font-size:14px;padding:8px 12px}.actions button:last-child{background:#ffddbe}.case{padding:14px 0;border-top:1px solid #a0b39f}.case p{font-size:14px}.receipt h3{margin:15px 0 6px}.evidence{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.policy{margin:4px 0 16px;border-left:3px solid #a8cf8d;padding-left:12px;color:#c8d9cc;font-size:14px}nav{display:flex;gap:15px;font-size:14px}.receipt details{margin-top:15px}.audit pre{max-height:400px;overflow:auto}@media(max-width:700px){.desk{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:9px}.stat span{font-size:12px}header{flex-wrap:wrap}nav{gap:8px}}</style></head><body><header><b>Night Watch</b><nav><a href="#queue">Review queue</a><a href="#audit">Audit trail</a><a href="/health">API health</a></nav></header><main>
+input,textarea{display:block;width:100%;margin:6px 0 16px;background:#101916;color:var(--ink);border:1px solid #728177;border-radius:9px;padding:12px;font:inherit;box-sizing:border-box}textarea{resize:vertical}form{margin-top:18px}.hint{margin:-10px 0 18px;color:var(--muted);font-size:13px}#rows{list-style:none;margin:0;padding:0}#rows li{border-top:1px solid #bdc7b9;padding:10px 0}#rows small{display:block}#export{color:#193e29;display:inline-block;margin:12px 0;font-weight:650}#export[hidden]{display:none}#explain{overflow-wrap:anywhere}footer{justify-content:flex-end}#decision{font-size:clamp(25px,4vw,38px)}.receipt pre{max-height:320px;overflow:auto}header,main,footer{max-width:1180px}body{background:#101b1d;color:#edf4ec}.intro{padding:38px clamp(20px,4vw,46px);margin:24px 0 18px;background:linear-gradient(110deg,#23473f,#182f31);border:1px solid #48635c;border-radius:20px}.intro h1{font-size:clamp(38px,6vw,68px)}.panel{background:#1b2c2d}.receipt{background:#edf1df;color:#18291f}.desk{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}.stat{padding:14px 18px;background:#213436;border-radius:12px;border:1px solid #425351}.stat span{display:block;color:#bacdc3;font-size:13px}.stat strong{font:600 clamp(20px,4vw,32px)/1.4 system-ui}.audit{margin-top:18px}.audit summary{color:#d1e6ce}.log{padding-left:20px}.log li{padding:5px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.actions button{width:auto;font-size:14px;padding:8px 12px}.actions button:last-child{background:#ffddbe}.case{padding:14px 0;border-top:1px solid #a0b39f}.case p{font-size:14px}.receipt h3{margin:15px 0 6px}.evidence{font:13px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}.policy{margin:4px 0 16px;border-left:3px solid #a8cf8d;padding-left:12px;color:#c8d9cc;font-size:14px}nav{display:flex;gap:15px;font-size:14px}.receipt details{margin-top:15px}.audit pre{max-height:400px;overflow:auto}@media(max-width:700px){.desk{grid-template-columns:1fr}.stats{gap:5px}.stat{padding:9px}.stat span{font-size:12px}header{flex-wrap:wrap}nav{gap:8px}}.cabinet{margin:20px 0}.cabinet h3{margin:16px 0 6px}.cabinet-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px}.cabinet-list{display:grid;gap:8px;max-height:400px;overflow:auto}.cabinet-list button{background:#294440;color:#eff5eb;text-align:left;font-size:15px;border:1px solid #507069}.cabinet-list button[aria-pressed=true]{border-color:#b4e589}.cabinet-list small{display:block;color:#c6d7cb}.cabinet article{min-width:0;background:#142322;border-radius:12px;padding:18px}.cabinet p{color:#becdc3}.cabinet ol{padding-left:20px}.cabinet li{margin:8px 0}.savecase{margin-top:16px}.savecase textarea{margin-bottom:10px}.savecase button{width:auto}.cabinet select{margin:8px 0 14px}#save-state{margin:8px 0;font-size:14px}@media(max-width:700px){.cabinet-grid{grid-template-columns:1fr}}</style></head><body><header><b>Night Watch</b><nav><a href="#queue">Review queue</a><a href="#cabinet">Casebook</a><a href="#audit">Audit trail</a><a href="/health">API health</a></nav></header><main>
 <section class="intro"><h1>Payment risk operations</h1><p>Investigate a fictional payment from the first risk signal to the analyst’s final decision. Every case runs against the live Night Watch API.</p></section>
 <div class="stats" aria-label="Current case totals"><div class="stat"><span>Payments processed</span><strong id="count">0</strong></div><div class="stat"><span>Awaiting review</span><strong id="pending">0</strong></div><div class="stat"><span>Available balance</span><strong id="available">—</strong></div></div>
 <div class="desk"><section class="panel"><h2>Case setup</h2><form id="form">
@@ -13,7 +13,9 @@ input,textarea{display:block;width:100%;margin:6px 0 16px;background:#101916;col
 <label for="amounts">Transfers in order (BDT)</label><textarea id="amounts" rows="2" required>5000, 1000</textarea><p class="hint">Enter up to 10 whole-taka amounts, separated by commas or new lines.</p><button id="run">Run scenario</button></form></section>
 <section class="panel receipt"><h2>Decision ledger</h2><div role="status"><h3 id="decision">Awaiting case</h3><p id="explain">Run the scenario to inspect each transfer and the rule behind it.</p></div><ol id="rows"></ol>
 <h3 id="queue">Analyst review queue</h3><p id="empty">No payments awaiting review.</p><div id="cases"></div></section></div>
-<section class="panel audit" id="audit"><h2>Case audit trail</h2><ol id="log" class="log"></ol><a id="export" style="color:#c4f78c" hidden download="night-watch-case.json">Download case file (JSON)</a><details id="details" hidden><summary>Inspect API exchanges</summary><pre id="raw"></pre></details></section></main>
+<section class="panel audit" id="audit"><h2>Case audit trail</h2><ol id="log" class="log"></ol><a id="export" style="color:#c4f78c" hidden download="night-watch-case.json">Download case file (JSON)</a><details id="details" hidden><summary>Inspect API exchanges</summary><pre id="raw"></pre></details>
+<div class="savecase" id="handoff" hidden><h3>Shift handoff</h3><label for="note">Analyst note (optional)</label><textarea id="note" rows="2" maxlength="600" placeholder="What happened, and what should the next analyst check?"></textarea><button id="savecase">Save case snapshot</button><p id="save-state" role="status"></p></div></section>
+<section class="panel cabinet" id="cabinet"><h2>Casebook</h2><p>Read saved snapshots on this browser. Each snapshot records the case as it stood when saved.</p><div class="cabinet-grid"><div><h3>Case inbox</h3><label for="filter">Review status</label><select id="filter"><option value="all">All saved cases</option><option value="open">Awaiting analyst review</option><option value="clear">No pending reviews</option></select><div class="cabinet-list" id="inbox"></div></div><article aria-live="polite"><h3 id="case-title">Case details</h3><p id="case-summary">Select a saved case to inspect its timeline.</p><p id="case-note"></p><ol id="case-events"></ol></article></div></section></main>
 <footer><a href="https://github.com/404Ah-Nafis/byte-city-night-watch">GitHub repository</a></footer>
 <script>
 const $ = id => document.getElementById(id);
@@ -45,7 +47,7 @@ let receipt, nextSeq, available, fileUrl, busy, held;
 const reviews = new Map();
 function lock(value){
   busy=value;
-  for(const id of ['run','signal','amounts','balance']) $(id).disabled=value;
+  for(const id of ['run','signal','amounts','balance','savecase']) $(id).disabled=value;
   for(const button of $('cases').querySelectorAll('button')) button.disabled=value || (!!held && button!==held);
 }
 function publish(){
@@ -53,8 +55,10 @@ function publish(){
   $('count').textContent=$('rows').children.length;
   $('pending').textContent=reviews.size;
   $('empty').hidden=reviews.size>0;
+  $('handoff').hidden=false;
   receipt.available_balance=available;
   receipt.open_reviews=[...reviews.keys()];
+  receipt.analyst_note=$('note').value.trim();
   const json=JSON.stringify(receipt,null,2);
   $('raw').textContent=json; $('details').hidden=false;
   if(fileUrl) URL.revokeObjectURL(fileUrl);
@@ -105,7 +109,8 @@ $('form').onsubmit=async e=>{
   }
   const signal=$('signal').value, opening=$('balance').valueAsNumber;
   const events=buildEvents(opening,parts.map(Number),signal);
-  receipt={case_type:signal,session_id:events[0].session_id,opening_balance:opening,exchanges:[]};
+  receipt={case_id:crypto.randomUUID(),case_type:signal,session_id:events[0].session_id,opening_balance:opening,exchanges:[]};
+  $('note').value=''; $('save-state').textContent='';
   available=opening; nextSeq=events.length+1;held=null;reviews.clear();
   lock(true);for(const id of ['log','rows','cases'])$(id).replaceChildren();$('details').open=false;
   $('decision').textContent='Processing…';$('explain').textContent='Submitting events to /decide.';publish();
@@ -125,4 +130,57 @@ $('form').onsubmit=async e=>{
   }catch(err){$('decision').textContent='Scenario interrupted';$('explain').textContent=err.message;for(const x of reviews.values())x.actions.remove();}
   finally{lock(false);publish();}
 };
+
+const prefix='night-watch:casebook:v1:';
+const names={review:'Large transfer review',recent:'SIM swap investigation',none:'Routine payment check'};
+let selectedCase='';
+function getCases(){
+  const saved=[];
+  for(const key of Object.keys(localStorage)){
+    if(!key.startsWith(prefix))continue;
+    try{
+      const entry=JSON.parse(localStorage.getItem(key));
+      if(entry?.case_id && Array.isArray(entry.exchanges) && Array.isArray(entry.open_reviews))saved.push(entry);
+    }catch{/* Skip unreadable snapshots. */}
+  }
+  return saved.sort((a,b)=>b.saved_at.localeCompare(a.saved_at));
+}
+function renderCases(){
+  const list=$('inbox');list.replaceChildren();$('case-events').replaceChildren();$('case-note').textContent='';
+  $('case-title').textContent='Case details';$('case-summary').textContent='Select a saved case to inspect its timeline.';
+  let saved;
+  try{saved=getCases();}catch{list.textContent='Browser storage is unavailable. You can still download the JSON case file.';return;}
+  const filter=$('filter').value;
+  const matches=saved.filter(c=>filter==='all'||(filter==='open')===Boolean(c.open_reviews.length));
+  if(!matches.length){list.textContent=saved.length?'No cases match this filter.':'Your saved cases will appear here.';return;}
+  const c=matches.find(x=>x.case_id===selectedCase)||matches[0];selectedCase=c.case_id;
+  for(const row of matches){
+    const button=document.createElement('button'),meta=document.createElement('small');
+    button.type='button';button.textContent=names[row.case_type]+' · '+row.case_id.slice(0,8);
+    meta.textContent=new Date(row.saved_at).toLocaleString()+' · '+row.open_reviews.length+' pending';
+    button.append(meta);button.setAttribute('aria-pressed',String(row.case_id===selectedCase));
+    button.onclick=()=>{selectedCase=row.case_id;renderCases();};list.append(button);
+  }
+  $('case-title').textContent=names[c.case_type]+' · '+c.case_id.slice(0,8);
+  $('case-summary').textContent='Opening '+taka(c.opening_balance)+' → available '+taka(c.available_balance)+' · '+c.open_reviews.length+' pending review';
+  $('case-note').textContent=c.analyst_note?'Analyst note: '+c.analyst_note:'No analyst note saved.';
+  for(const x of c.exchanges){
+    const li=document.createElement('li'),e=x.request;
+    li.textContent='#'+e.seq+' '+e.type+(e.amount?' '+taka(e.amount):'')+' → '+(x.response?.decision || 'HTTP '+x.status)+(e.verdict?' · '+e.verdict+' on transfer #'+e.ref_seq:'');
+    $('case-events').append(li);
+  }
+}
+$('note').oninput=()=>{if(receipt)publish();$('save-state').textContent='Note edited. Save to update the casebook.';};
+$('savecase').onclick=()=>{
+  if(busy||!receipt)return;
+  const snapshot={...receipt,saved_at:new Date().toISOString(),analyst_note:$('note').value.trim()};
+  try{
+    localStorage.setItem(prefix+receipt.case_id,JSON.stringify(snapshot));
+    selectedCase=receipt.case_id;$('filter').value='all';renderCases();
+    $('save-state').textContent='Snapshot saved in this browser’s casebook.';
+  }catch{$('save-state').textContent='Browser storage is unavailable or full. Download the JSON case file instead.';}
+};
+$('filter').onchange=renderCases;
+window.addEventListener('storage', e=>{if(!e.key||e.key.startsWith(prefix))renderCases();});
+renderCases();
 </script></body></html>"""
