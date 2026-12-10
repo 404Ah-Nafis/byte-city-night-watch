@@ -1,3 +1,4 @@
+# Run a single ledger writer with a durable volume mounted at /var/lib/night-watch.
 FROM python:3.12-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PORT=8000 \
