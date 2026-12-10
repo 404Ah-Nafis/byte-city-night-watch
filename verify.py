@@ -1,4 +1,4 @@
-"""Run the complete offline test suite, or smoke-test an explicitly supplied URL."""
+"""Verify isolated local sessions or replay Night 0 against a deployed HTTPS service."""
 import argparse
 import json
 import math
