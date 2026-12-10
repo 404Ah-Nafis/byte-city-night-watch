@@ -1,3 +1,4 @@
+# Exclude development state and test fixtures from the container build context.
 __pycache__/
 *.py[cod]
 .venv/
