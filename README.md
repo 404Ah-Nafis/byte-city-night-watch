@@ -2,6 +2,28 @@
 
 A stateful decision API for the RUET CSE Fest 2K27 preliminary. The default configuration compiles the risk desk’s English locally and needs no API key. Every decision follows the session’s live rules and the published banking pipeline.
 
+**[Open the live transfer desk](https://byte-city-night-watch-plum.vercel.app/) · [Check API health](https://byte-city-night-watch-plum.vercel.app/health)**
+
+## Try a transfer
+
+Choose an amount and select **Run demo transfer**. Each scenario starts with a fictional ৳100 balance. Open **View API response** on the receipt to inspect the decision, reason codes and balance returned by the deployed service.
+
+| Transfer | Decision | Reason | Closing balance |
+| --- | --- | --- | --- |
+| ৳60 | APPROVE | NONE | ৳40 |
+| ৳150 | DECLINE | INSUFFICIENT_FUNDS | ৳100 |
+
+Each scenario reuses its own session and event sequence, so replaying the demo returns the original receipt.
+
+## API
+
+| Method | Path | Purpose |
+| --- | --- | --- |
+| GET | `/health` | Check service availability |
+| POST | `/decide` | Submit one JSON event. Start a new session with `SESSION_START` at sequence 1. |
+
+The Vercel deployment uses a private Blob journal shared across function instances. Local and single-worker Docker deployments use SQLite.
+
 ## Run and verify
 
 From the project root, use CPython 3.12. The verifier starts disposable services on loopback, sends real HTTP requests and kills processes during recovery tests.
@@ -16,7 +38,7 @@ python app.py
 
 `GET /health` returns HTTP 200 and `{"status":"ok"}`. Send event objects to `POST /decide`. The default port is 8000. The included official fixture supplies the graded sample responses and the order of its concurrent wave. Independent fixtures exercise all 49 history features, eight built-ins and 36 event-field names. The detailed mapping from contest dimensions to tests is in the accompanying verification report.
 
-## Deploy the tested Git commit
+## Reproduce the archived release or deploy with Docker
 
 The release ZIP contains source files at its root and a portable Git history. Before the contest lock, create an empty contest repository on GitHub and set `REPO_URL` to its clone URL. From the extracted directory run these commands. They preserve the tested commit and its history.
 
@@ -48,7 +70,7 @@ From the prepared Python environment on your own machine, run `python verify.py 
 
 ## State and rule interpretation
 
-One Uvicorn process owns the session queues. Many nights can wait independently. Each accepted sequence commits its normalized event, original payload digest, exact response and any compiled replacement rules to SQLite before the HTTP reply. A restart rebuilds balances, freezes, open holds, history and completed sequence positions from that journal. Unacknowledged requests can be retried. Run one replica and one worker with a durable volume and sleep disabled. Outside Docker the database defaults to `data/night-watch.sqlite3`; override with `NIGHT_WATCH_DB`.
+In the SQLite deployment, one Uvicorn process owns the session queues. Many nights can wait independently. Each accepted sequence commits its normalized event, original payload digest, exact response and any compiled replacement rules to SQLite before the HTTP reply. A restart rebuilds balances, freezes, open holds, history and completed sequence positions from that journal. Unacknowledged requests can be retried. Run one replica and one worker with a durable volume and sleep disabled. Outside Docker the database defaults to `data/night-watch.sqlite3`; override with `NIGHT_WATCH_DB`.
 
 Rule order is ascending priority, then Unicode code-point ID. Enabled rules contribute all their fact reads even after a stop match. The supplied PDFs leave conflict resolution among simultaneous matches open. This build uses the strongest matching decision (DECLINE, HOLD, APPROVE), distinct fraud reasons in first-match order and NONE if every matching reason is NONE. A gap deadline starts when a later valid request first exposes a hole. Expiry advances to the lowest buffered sequence. Duplicate identity includes every field and ignores object-key order. The input contract supplies increasing event timestamps and stable customer profiles. For two cross-type feature definitions, a supplied integer amount on a login and a supplied string device ID on an MFS cash-out participate in the aggregate. Both fields are optional on those event types.
 
