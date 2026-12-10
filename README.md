@@ -6,12 +6,14 @@ A stateful decision API for the RUET CSE Fest 2K27 preliminary. The default conf
 
 ## Test a payment sequence
 
-Set the opening balance and enter up to ten transfer amounts. Select **Run scenario** to send each event to the deployed API in order. With the default ৳100 balance, the desk shows how the first decision affects the next one.
+Compare a ৳5,000 transfer to a new payee from a fictional account holding ৳8,000. Set **Account activity before payment**, then select **Run scenario**. The same English rule is compiled in both scenarios. A reported SIM replacement is an input event supplied by the simulator.
 
-| Sequence | Transfer | Decision | Balance after |
-| --- | --- | --- | --- |
-| 1 | ৳60 | APPROVE | ৳40 |
-| 2 | ৳50 | DECLINE · INSUFFICIENT_FUNDS | ৳40 |
+| Account history | Decision | Closing balance |
+| --- | --- | --- |
+| SIM replaced ten minutes before payment | DECLINE · ACCOUNT_TAKEOVER, freeze outgoing payments | ৳8,000 |
+| No reported SIM replacement | APPROVE | ৳3,000 |
+
+Change the opening balance and enter up to ten payments to test later decisions. For example, a second payment following a freeze returns `ACCOUNT_FROZEN`.
 
 Open **Inspect requests and responses** to see the JSON exchanged with the API. **Download JSON receipt** saves the inputs, HTTP statuses and responses. The desk uses fictional accounts. Running identical inputs replays the same session.
 
