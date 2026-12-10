@@ -1,3 +1,4 @@
+# Keep local ledger data, credentials and Python caches outside version control.
 __pycache__/
 *.py[cod]
 .venv/
