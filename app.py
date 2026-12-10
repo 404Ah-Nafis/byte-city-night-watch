@@ -1,3 +1,5 @@
+"""HTTP endpoints and the ordered, single-process ledger for a banking night."""
+
 import asyncio
 import hashlib
 import json
