@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": ["iad1"],
+  "functions": {"api/index.py": {"maxDuration": 15}},
+  "rewrites": [
+    {"source": "/health", "destination": "/api/index"},
+    {"source": "/decide", "destination": "/api/index"}
+  ]
+}
