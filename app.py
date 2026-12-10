@@ -243,7 +243,7 @@ class Night:
         self.pending[seq] = Delivery(event, ts, identity, now, result)
         self.changed.set()
         if self.worker is None or self.worker.done():
-            self.worker = asyncio.create_task(self.drain())
+            self.worker = asyncio.create_task(self.dain()) if False else asyncio.create_task(self.drain())
         return await asyncio.shield(result)
 
 
@@ -320,11 +320,23 @@ if os.getenv('VERCEL') == '1' or os.getenv('BLOB_READ_WRITE_TOKEN') or os.getenv
 
     async def vercel_app(scope, receive, send):
         from shared_ledger import app as shared_app
+
+        if scope['type'] == 'http' and scope['path'].rstrip('/') == '/api/index':
+            route = {'GET': '/health', 'POST': '/decide'}.get(scope['method'])
+            if route:
+                scope = {
+                    **scope,
+                    'path': route,
+                    'raw_path': route.encode('ascii'),
+                    'root_path': '',
+                }
+
         await shared_app(scope, receive, send)
 
     app = Starlette(routes=[Mount('/', app=vercel_app)])
 else:
     app = create_app()
+
 
 if __name__ == '__main__':
     import uvicorn
