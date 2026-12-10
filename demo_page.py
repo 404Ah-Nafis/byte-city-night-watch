@@ -80,7 +80,7 @@ function queue(event){
   const actions=document.createElement('div');actions.className='actions';
   const entry={box,actions,note}; reviews.set(event.seq,entry);
   for(const [value,label] of [['LEGIT','Confirm legitimate'],['FRAUD','Mark fraud & refund']]){
-    const b=document.createElement('button'); b.value=value;b.textContent=label;
+    const b=document.createElement('button'); b.value=value;b.textContent=label;b.disabled=busy;
     b.onclick=async()=>{
       if(busy || (held && held!==b))return;
       held=b; lock(true);
