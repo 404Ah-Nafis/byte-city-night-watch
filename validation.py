@@ -1,3 +1,5 @@
+"""Validate event envelopes, money fields and typed event-specific payloads."""
+
 import re
 from datetime import date, datetime
 
