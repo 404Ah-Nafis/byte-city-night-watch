@@ -1,0 +1,39 @@
+agents_90m|the number of distinct agents used by MFS cash-outs on the same account during the preceding 90 minutes including this one is at least 2
+bills_20m|the number of earlier bill payments from the same account in the 20 minutes before this one is 3 or more
+card_30m|the count of card payments on the same card in the 30 minutes before this event is at least 3
+card_cnt_5m|at least 3 card payments on the same card in the previous 5 minutes
+card_count_10m|the number of prior card payments on the same card in the 10 minutes before this event is at least 3
+card_max_120m|the largest amount of a card payment on the same card in the preceding 120 minutes including this event is 3 or more
+card_max_30m|the biggest amount among earlier card payments of the same card in the preceding 30 minutes is at least 3
+card_txn_15m|the number of previous card transactions on the same card in the last 15 minutes is at least 3
+cash_count_60m|the number of earlier MFS cash-outs by the customer in the last 60 minutes is at least 3
+cash_max_45m|the maximum amount of earlier MFS cash-outs on the same account in the last 45 minutes is at least 3
+cashouts_10m|the number of earlier MFS cash-outs on the same account in the last 10 minutes is at least 3
+cp_senders_30m|the number of different accounts that sent transfers to this payee in the last 30 minutes including this event is at least 3
+cust_amt_60m|the sum of amounts of earlier transfers or logins of the same customer in the last 60 minutes is at least 3
+dev_big_60m|the number of transfers or MFS cash-outs on the same device in the last 60 minutes where the amount is at least 10000 is at least 3
+dev_fail_30m|the number of failed logins on this device in the last 30 minutes is at least 3
+dev_people_60m|the number of different customers across earlier logins or transfers on this device in the last 60 minutes is at least 3
+devices_60m|the number of different devices used across logins of this customer in the last 60 minutes is at least 3
+failed_25m|the customer failed to log in at least 3 times in the 25 minutes before this one
+failed_logins_20m|the customer failed to log in at least 3 times in the 20 minutes before this one
+last_memo|the memo of the most recent transfer on this account equals "send it"
+last_out_memo|the memo of the most recent transfer or MFS cash-out on this account equals "send it"
+last_reset_method|the method of the latest password reset equals "SMS_OTP"
+mins_since_device_change|3 minutes or less have passed since the customer's most recent device change
+mins_since_fail|the most recent failed login was 3 minutes ago or less
+mins_since_login|the most recent successful login was 3 minutes ago or less
+mins_since_out|the prior outgoing payment (transfer, MFS cash-out, card payment or bill payment) happened 3 minutes ago or less
+mins_since_reset|the latest password reset was 3 minutes ago or less
+mins_since_sim_swap|the latest SIM swap was 3 minutes ago or less
+new_device|the new device from the customer's most recent device change equals "mobile"
+out_cnt_60m|the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the last 60 minutes is at least 3
+out_count_10m|the number of earlier outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the last 10 minutes is at least 3
+out_new_sum_90m|the total amount of prior transfers to payees never paid before in the past 90 minutes is at least 3
+out_sum_30m_inc|the total of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the last 30 minutes including the current payment is at least 3
+out_sum_90m|the total of outgoing payments (transfers, MFS cash-outs, card payments or bill payments) in the last 90 minutes is at least 3
+payers_60m|the number of distinct accounts that sent money to this payee in the last 60 minutes, excluding this event, is at least 3
+senders_15m|the number of different source accounts sending transfers to this payee in the last 15 minutes counting the current event is at least 3
+senders_to_cp_60m|the number of different source accounts sending transfers to this payee in the last 60 minutes counting the current event is at least 3
+small_card_10m|the number of earlier card payments on this card whose amount is no more than 100 in the last 10 minutes is at least 3
+tr_max_60m|the largest amount among transfers from the same account in the last 60 minutes is at least 3
