@@ -1,4 +1,4 @@
-"""Optional batch translation by an OpenAI-compatible chat completions service."""
+"""Compile locally first and optionally translate unresolved rules under a deadline."""
 
 import asyncio
 import json
