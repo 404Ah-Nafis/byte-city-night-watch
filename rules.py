@@ -1,3 +1,5 @@
+"""Compile spoken conditions and evaluate typed rule trees in priority order."""
+
 import ast
 import json
 import operator
