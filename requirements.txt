@@ -1,3 +1,4 @@
+# Pinned runtime for the decision API and its standalone HTTP verifier.
 starlette==1.6.0
 uvicorn==0.52.1
 h11==0.16.0
@@ -5,3 +6,4 @@ anyio==4.14.2
 click==8.4.2
 idna==3.18
 typing_extensions==4.16.0
+vercel-blob==0.6.2
