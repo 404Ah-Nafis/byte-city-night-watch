@@ -16,6 +16,10 @@ Open the live operations desk and select a case. All accounts and events are fic
 
 In analyst review, **Mark fraud & refund** sends an analyst verdict to the API and restores the held amount to the displayed available balance. **Confirm legitimate** settles the reservation. Review runs use separate sessions so different verdicts can be tested independently. The audit trail includes the ordered events, HTTP responses and reviewer verdicts. Download the JSON case file for replay or inspection.
 
+## Shift handoff
+
+Add an analyst note beneath the audit trail and choose **Save case snapshot**. The **Casebook** retains the snapshot in this browser across reloads. Filter for pending reviews and open a case to inspect its timeline, balance and handoff note. Save again after a verdict to update the snapshot. For a portable copy, download the JSON case file with the note.
+
 ## API
 
 | Method | Path | Purpose |
